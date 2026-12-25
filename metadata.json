@@ -1,0 +1,6 @@
+{
+  "name": "Cage Climb",
+  "description": "A turn-based mixed martial arts career game where you create a fighter, win bouts to climb the rankings, upgrade stats, and learn moves.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
