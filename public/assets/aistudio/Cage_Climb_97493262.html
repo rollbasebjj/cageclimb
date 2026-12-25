@@ -190,15 +190,15 @@ const PASS={
  mirror:['Mirror sparring','+6% slip and evasion chance',2],
  ctiming:['Counter timing','+20% damage on counters',3],
  heavy:['Heavy hands','+8% punch damage',4],
- shins:['Checked shins','Checked kicks hurt the kicker +50%',2],
+ shins:['Improved check','Checking a leg kick damages the kicker',2],
  legchop:['Leg chop','Leg kicks drain 6 extra stamina',2],
  hkset:['High kick setup','+10% kick damage',3],
- dirty:['Dirty boxing','+15% knee and elbow damage',2],
+ dirty:['Muay Thai','+15% knee and elbow damage',2],
  cutman:['Tough cutman','Half cut chance and faster patches',2],
- sprawlpro:['Sprawl base','+10% takedown defense',2],
+ sprawlpro:['Takedown defense','Sprawl and knee cost 4 less stamina',2],
  chain:['Chain wrestling','Takedowns cost 4 less stamina',3],
  gastank:['Gas tank','+12 extra stamina between rounds',3],
- heavytop:['Heavy pressure','Tighten control drains 6 more stamina',2],
+ heavytop:['Heavy pressure','Drains their stamina when you stop an escape',2],
  gboss:['Ground boss','+12% ground and pound damage',3],
  aguard:['Active guard','+10% bottom escape and sweep odds',2],
  frame:['Frame and recover','Bottom elbows +4 dmg and −2 stamina',2],
@@ -249,75 +249,53 @@ function hub(){
 }
 const ST_CATS=[
  {id:'box',n:'BOXING',cols:3,nodes:[
-  {id:'b_spd',t:'skill',s:1,n:'SPEED',r:1,c:1,req:[]},
-  {id:'b_def',t:'skill',s:3,n:'DEFENSE',r:1,c:2,req:[]},
-  {id:'b_pwr',t:'skill',s:0,n:'POWER',r:1,c:3,req:[]},
-  {id:'mirror',t:'tech',k:'mirror',n:'MIRROR SPARRING',r:2,c:1,req:['b_spd']},
-  {id:'read',t:'tech',k:'read',n:'FIGHT IQ',r:2,c:2,req:['b_def']},
-  {id:'lhook',t:'tech',k:'lhook',n:'HOOK',r:2,c:3,req:['b_pwr']},
-  {id:'hook',t:'tech',k:'hook',n:'LIVER HOOK',r:3,c:1,req:['lhook']},
-  {id:'ctiming',t:'tech',k:'ctiming',n:'COUNTER TIMING',r:3,c:2,req:['mirror','read']},
-  {id:'upper',t:'tech',k:'upper',n:'UPPERCUT',r:3,c:3,req:['lhook']},
-  {id:'heavy',t:'tech',k:'heavy',n:'HEAVY HANDS',r:4,c:2,req:['hook','upper']}
+  {id:'mirror',t:'tech',k:'mirror',n:'MIRROR SPARRING',r:1,c:1,req:[]},
+  {id:'lhook',t:'tech',k:'lhook',n:'HOOK',r:1,c:2,req:[]},
+  {id:'ctiming',t:'tech',k:'ctiming',n:'COUNTER TIMING',r:1,c:3,req:[]},
+  {id:'hook',t:'tech',k:'hook',n:'LIVER HOOK',r:2,c:1,req:['mirror', 'lhook']},
+  {id:'upper',t:'tech',k:'upper',n:'UPPERCUT',r:2,c:3,req:['lhook', 'ctiming']},
+  {id:'heavy',t:'tech',k:'heavy',n:'HEAVY HANDS',r:3,c:1,req:['hook']},
+  {id:'dirty',t:'tech',k:'dirty',n:'MUAY THAI',r:3,c:3,req:['upper']}
  ]},
  {id:'kick',n:'KICKS',cols:3,nodes:[
-  {id:'k_spd',t:'skill',s:1,n:'SPEED',r:1,c:1,req:[]},
-  {id:'k_car',t:'skill',s:4,n:'CARDIO',r:1,c:2,req:[]},
-  {id:'k_pwr',t:'skill',s:0,n:'POWER',r:1,c:3,req:[]},
-  {id:'shins',t:'tech',k:'shins',n:'CHECKED SHINS',r:2,c:1,req:['k_spd']},
-  {id:'legchop',t:'tech',k:'legchop',n:'LEG CHOP',r:2,c:3,req:['k_pwr']},
-  {id:'knee',t:'tech',k:'knee',n:'FLYING KNEE',r:3,c:1,req:['shins']},
-  {id:'head',t:'tech',k:'head',n:'HEAD KICK',r:3,c:3,req:['legchop']},
-  {id:'hkset',t:'tech',k:'hkset',n:'HIGH KICK SETUP',r:4,c:2,req:['knee','head']}
+  {id:'legchop',t:'tech',k:'legchop',n:'LEG CHOP',r:1,c:1,req:[]},
+  {id:'shins',t:'tech',k:'shins',n:'IMPROVED CHECK',r:1,c:3,req:[]},
+  {id:'knee',t:'tech',k:'knee',n:'FLYING KNEE',r:2,c:1,req:['legchop']},
+  {id:'head',t:'tech',k:'head',n:'HEAD KICK',r:2,c:3,req:['shins']},
+  {id:'hkset',t:'tech',k:'hkset',n:'HEAD KICK SETUP',r:3,c:2,req:['knee', 'head']}
  ]},
- {id:'clinch',n:'CLINCH',cols:3,nodes:[
-  {id:'c_chn',t:'skill',s:5,n:'CHIN',r:1,c:1,req:[]},
-  {id:'c_car',t:'skill',s:4,n:'CARDIO',r:1,c:2,req:[]},
-  {id:'c_def',t:'skill',s:3,n:'DEFENSE',r:1,c:3,req:[]},
-  {id:'iron',t:'tech',k:'iron',n:'IRON CHIN',r:2,c:1,req:['c_chn']},
-  {id:'lungs',t:'tech',k:'lungs',n:'DEEP LUNGS',r:2,c:2,req:['c_car']},
-  {id:'dirty',t:'tech',k:'dirty',n:'DIRTY BOXING',r:2,c:3,req:['c_def']},
-  {id:'cutman',t:'tech',k:'cutman',n:'TOUGH CUTMAN',r:3,c:2,req:['iron','lungs']}
+ {id:'traits',n:'TRAITS',cols:3,nodes:[
+  {id:'iron',t:'tech',k:'iron',n:'IRON CHIN',r:1,c:1,req:[]},
+  {id:'lungs',t:'tech',k:'lungs',n:'DEEP LUNGS',r:1,c:3,req:[]},
+  {id:'cutman',t:'tech',k:'cutman',n:'TOUGH CUTMAN',r:2,c:1,req:['iron', 'lungs']},
+  {id:'read',t:'tech',k:'read',n:'FIGHT IQ',r:2,c:3,req:['lungs']}
  ]},
  {id:'wres',n:'WRESTLING',cols:3,nodes:[
-  {id:'w_grp',t:'skill',s:2,n:'GRAPPLING',r:1,c:1,req:[]},
-  {id:'w_car',t:'skill',s:4,n:'CARDIO',r:1,c:2,req:[]},
-  {id:'w_pwr',t:'skill',s:0,n:'POWER',r:1,c:3,req:[]},
-  {id:'sprawlpro',t:'tech',k:'sprawlpro',n:'SPRAWL BASE',r:2,c:1,req:['w_grp']},
-  {id:'slam',t:'tech',k:'slam',n:'POWER SLAM',r:2,c:3,req:['w_grp','w_pwr']},
-  {id:'chain',t:'tech',k:'chain',n:'CHAIN WRESTLING',r:3,c:2,req:['sprawlpro','slam']},
-  {id:'gastank',t:'tech',k:'gastank',n:'GAS TANK',r:4,c:2,req:['chain']}
+  {id:'slam',t:'tech',k:'slam',n:'POWER SLAM',r:1,c:1,req:[]},
+  {id:'sprawlpro',t:'tech',k:'sprawlpro',n:'TAKEDOWN DEFENSE',r:1,c:3,req:[]},
+  {id:'chain',t:'tech',k:'chain',n:'CHAIN WRESTLING',r:2,c:2,req:['slam', 'sprawlpro']},
+  {id:'gastank',t:'tech',k:'gastank',n:'GAS TANK',r:3,c:2,req:['chain']}
  ]},
- {id:'top',n:'TOP GAME',cols:3,nodes:[
-  {id:'t_grp',t:'skill',s:2,n:'GRAPPLING',r:1,c:1,req:[]},
-  {id:'t_pwr',t:'skill',s:0,n:'POWER',r:1,c:3,req:[]},
-  {id:'heavytop',t:'tech',k:'heavytop',n:'HEAVY PRESSURE',r:2,c:1,req:['t_grp']},
-  {id:'elbows',t:'tech',k:'elbows',n:'SLICING ELBOWS',r:2,c:3,req:['t_pwr']},
-  {id:'gboss',t:'tech',k:'gboss',n:'GROUND BOSS',r:3,c:2,req:['heavytop','elbows']}
- ]},
- {id:'guard',n:'GUARD',cols:3,nodes:[
-  {id:'g_def',t:'skill',s:3,n:'DEFENSE',r:1,c:1,req:[]},
-  {id:'g_grp',t:'skill',s:2,n:'GRAPPLING',r:1,c:2,req:[]},
-  {id:'g_sub',t:'skill',s:6,n:'SUBMISSIONS',r:1,c:3,req:[]},
-  {id:'aguard',t:'tech',k:'aguard',n:'ACTIVE GUARD',r:2,c:1,req:['g_def','g_grp']},
-  {id:'tri',t:'tech',k:'tri',n:'TRIANGLE CHOKE',r:2,c:3,req:['g_sub']},
-  {id:'frame',t:'tech',k:'frame',n:'FRAME & RECOVER',r:3,c:2,req:['aguard','tri']}
+ {id:'ground',n:'GROUND',cols:4,nodes:[
+  {id:'elbows',t:'tech',k:'elbows',n:'SLICING ELBOWS',r:1,c:1,req:[]},
+  {id:'heavytop',t:'tech',k:'heavytop',n:'HEAVY PRESSURE',r:1,c:2,req:[]},
+  {id:'tri',t:'tech',k:'tri',n:'TRIANGLE CHOKE',r:1,c:3,req:[]},
+  {id:'aguard',t:'tech',k:'aguard',n:'ACTIVE GUARD',r:1,c:4,req:[]},
+  {id:'gboss',t:'tech',k:'gboss',n:'GROUND BOSS',r:2,c:2,req:['elbows', 'heavytop']},
+  {id:'frame',t:'tech',k:'frame',n:'FRAME & RECOVER',r:2,c:3,req:['tri', 'aguard']}
  ]},
  {id:'sub',n:'SUBMISSIONS',cols:3,nodes:[
-  {id:'s_sub',t:'skill',s:6,n:'SUBMISSIONS',r:1,c:1,req:[]},
-  {id:'s_grp',t:'skill',s:2,n:'GRAPPLING',r:1,c:2,req:[]},
-  {id:'s_car',t:'skill',s:4,n:'CARDIO',r:1,c:3,req:[]},
-  {id:'squeeze',t:'tech',k:'squeeze',n:'SQUEEZE',r:2,c:1,req:['s_sub']},
-  {id:'handf',t:'tech',k:'handf',n:'HAND FIGHTING',r:2,c:3,req:['s_grp','s_car']},
-  {id:'subchain',t:'tech',k:'subchain',n:'CHAIN ENTRIES',r:3,c:2,req:['squeeze','handf']},
-  {id:'subace',t:'tech',k:'subace',n:'SUBMISSION ACE',r:4,c:2,req:['subchain']}
+  {id:'squeeze',t:'tech',k:'squeeze',n:'SQUEEZE',r:1,c:1,req:[]},
+  {id:'handf',t:'tech',k:'handf',n:'HAND FIGHTING',r:1,c:3,req:[]},
+  {id:'subchain',t:'tech',k:'subchain',n:'CHAIN ENTRIES',r:2,c:2,req:['squeeze', 'handf']},
+  {id:'subace',t:'tech',k:'subace',n:'SUBMISSION ACE',r:3,c:2,req:['subchain']}
  ]}
 ];
 const ST_STYLE=[
  {n:'STRIKER',cats:['box','kick']},
- {n:'WRESTLER',cats:['wres','top']},
- {n:'SURVIVOR',cats:['clinch','guard']},
- {n:'JIU-JITSU',cats:['sub','guard']}
+ {n:'WRESTLER',cats:['wres','ground']},
+ {n:'SURVIVOR',cats:['traits','ground']},
+ {n:'JIU-JITSU',cats:['sub','ground']}
 ];
 const getStyle=()=>{if(G.style!=null)return G.style;const s=G.s||[];if((s[6]||0)>=48)return 3;if((s[3]||0)>=48&&(s[5]||0)>=48)return 2;if((s[2]||0)>=48)return 1;return 0};
 const techCost=(k,catId)=>{
@@ -363,7 +341,7 @@ function gym(){
   `<div class="st-tabs2">${ST_CATS.slice(4).map(tabBtn).join('')}</div>`+
   `<div class="st-sub">START AT THE TOP. THE TREE GROWS DOWN ▼</div>`+
   `<div class="st-disc${catDisc?'':' muted'}">${catDisc?`${sty.n}: 25% OFF EVERY ${cat.n} TECHNIQUE.`:`${sty.n} DISCOUNT: ${sty.cats.map(id=>ST_CATS.find(c=>c.id==id).n).join(' & ')}.`}</div>`+
-  `<div class="st-stage" id="ststage"><svg class="st-lines" id="stlines"></svg><div class="st-grid" id="stgrid">${cat.nodes.map(nodeHtml).join('')}</div></div>`+
+  `<div class="st-stage" id="ststage"><svg class="st-lines" id="stlines"></svg><div class="st-grid" id="stgrid" style="grid-template-columns:repeat(${cat.cols},1fr)${cat.cols>3?';gap:38px 6px;font-size:.85em':''}">${cat.nodes.map(nodeHtml).join('')}</div></div>`+
   `<button class="st-attr-fab" id="skattr">ATTRIBUTES</button>`+
   `</div>`;
  if(SK_SEL&&byId[SK_SEL]){
@@ -487,10 +465,13 @@ const FL={lhook:'ducked the hook',upper:'leaned away from the uppercut',jab:'par
 const RISK={upper:[.4,9],head:[.8,15],knee:[.75,14],hook:[.4,9],cross:[.3,7],td:[.35,8],slam:[.7,10,1],choke:[.6,0,1],tri:[.6,11]};
 function punish(att,def,k,set,out){const x=RISK[k];if(!x||R()>x[0])return;
  if(x[1]){out.push(`Punished for ${hurt(def,att,x[1])}.`)}if(x[2]){set('b');out.push('Position lost!')}att.st=Math.max(0,att.st-6)}
+const rcost=(r,f)=>Math.max(0,r[1]-(f.ab.includes('sprawlpro')&&/^(Sprawl|Knee)/.test(r[0])?4:0));
+// heavy pressure: the top fighter drains whoever fails to escape
+const pressed=(top,low,out)=>{if(top.ab.includes('heavytop')){low.st=Math.max(0,low.st-12);out.push('Heavy pressure: −12 stamina.')}};
 function resolve(att,def,k,rx){
  const m=M[k],me=att===F.me,apos=me?F.pos:flip(F.pos),set=p=>F.pos=me?p:flip(p),who=me?'You':att.n,out=[];
  const costAdj=m.c-(m.k=='td'&&att.ab.includes('chain')?4:0)-(m.k=='sub'&&att.ab.includes('subchain')?4:0)-(k=='elbow'&&att.ab.includes('frame')?2:0);
- att.st=Math.max(0,att.st-Math.max(0,costAdj));def.st=Math.max(0,def.st-rx[1]);
+ att.st=Math.max(0,att.st-Math.max(0,costAdj));def.st=Math.max(0,def.st-rcost(rx,def));
  F.note='';
  if(m.k=='rest'){const g=rec(att,22);att.st=Math.min(100,att.st+g);return[`${who} ${me?'take':'takes'} a breather (+${g} stm${att.cut?', cut':''}).`]}
  const slipTd=m.k=='td'&&/^Slip/.test(rx[0]);
@@ -499,7 +480,6 @@ function resolve(att,def,k,rx){
  const chkP=rx[5]=='check'&&['jab','cross','lhook','upper','hook','knee'].includes(k);
  const aStat=att.s[m.k=='td'||m.k=='sub'||m.k=='up'?2:1];
  const defBonus=(/^Slip/.test(rx[0])&&def.ab.includes('mirror')?.06:0)
-  +(rx[0]=='Sprawl'&&def.ab.includes('sprawlpro')?.1:0)
   +(['Buck and escape','Sweep'].includes(rx[0])&&def.ab.includes('aguard')?.1:0)
   +(m.k=='sub'&&def.ab.includes('handf')?.08:0);
  const rxOdds=m.k=='sub'?cl(.94-(100-def.hp)/200-(40-def.st)/260+(def.s[2]-att.s[2])/150-tired(def)+defBonus,.25,.97):cl(rx[2]+(def.s[rx[3]]-aStat)/170+(.55-m.a)*.5+tired(att)-tired(def)+defBonus,.05,.97);
@@ -509,16 +489,17 @@ function resolve(att,def,k,rx){
   if(works||att.ko){F.note=`${dw} kneed the takedown`;return[F.note+'.']}
   set('t');F.note=`${dw} landed a knee, but the takedown got through`;return[F.note+'.']}
  if(works)F.note=`${dw} ${RT[rx[0]]||'defended'}`;
- if(works&&rx[0]=='Tighten control')att.st=Math.max(0,att.st-(def.ab.includes('heavytop')?18:12));
+ if(works&&rx[0]=='Tighten control')att.st=Math.max(0,att.st-12);
  if(works&&rx[5]!='block'){
   out.push(`${dn}: ${rx[0].toLowerCase()} works against the ${m.n.toLowerCase()}.`);
-  if(chkHit&&def.ab.includes('shins')){const sd=hurt(def,att,6);out.push(`Checked shin hurts ${att===F.me?'you':att.n} for ${sd}!`)}
+  if(chkHit&&k=='kick'&&def.ab.includes('shins')){const sd=hurt(def,att,8);out.push(`Checked shin hurts ${att===F.me?'you':att.n} for ${sd}!`)}
   if(rx[5]=='counter'){const cd=Math.round(11*(def.ab.includes('ctiming')?1.2:1));out.push(`Counter lands for ${hurt(def,att,cd)}.`)}
   if(rx[5]=='td'){set('b');def.td=(def.td||0)+1;out.push('Counter takedown!')}
   if(rx[5]=='up')F.pos='s';
   if(rx[5]=='sweep'){set('b');def.td=(def.td||0)+1;out.push('Position reversed!')}
   punish(att,def,k,set,out);
   return out}
+ if(!works&&apos=='t'&&/^(Buck|Sweep|Explode|Reverse|Stand up)/.test(rx[0]))pressed(att,def,out);
  const cut=works?.75:chkP?.8:rx[4];
  if(m.k=='sub'){att.sub=(att.sub||0)+1;F.subGame={att,def,k,me};F.note=`${m.n} locked in!`;out.push(`${m.n} is locked in! Fight the octagon.`);return out}
  if(m.k=='up'){F.pos='s';F.note='';return[`${who} ${me?'get':'gets'} back to standing.`]}
@@ -930,7 +911,7 @@ function fight(){END=null;AN=null;DEC=null;DEC_ID++;const nr=F.newRd;head();F.ne
  const g=document.createElement('div');g.className='grid';
  if(!def)moves(F.me,F.pos).forEach(k=>{const m=M[k];g.append(btn(m.n,()=>{act(k)},k=='rest'?'Restore stamina':`${m.c} stamina${m.d?', power '+m.d:''}`,'',F.me.st<m.c))});
  else{const right=RX[M[F.next].k]||RX.h,list=F.pos=='s'?[...RX.h,...RX.td.slice(0,2)]:F.pos=='b'?[...RX.g,...RX.sub]:TOP;
-  list.forEach(r=>{const miss=!(right.includes(r)||r==STAND||r==HOLD);const kneeBlk=miss&&r==RX.td[1]&&['hook','kick'].includes(F.next);const slipTd=miss&&r==RX.h[1]&&M[F.next].k=='td';g.append(btn(r[0],()=>react(miss?[kneeBlk?'Block (knee)':slipTd?'Slip (td)':'',r[1],0,0,kneeBlk?.5:r==RX.td[1]?1.25:1.15,'']:r,miss&&!kneeBlk&&!slipTd),r[1]+' stamina','',r[1]>3&&F.me.st<r[1]))})}
+  list.forEach(r=>{const miss=!(right.includes(r)||r==STAND||r==HOLD);const kneeBlk=miss&&r==RX.td[1]&&['hook','kick'].includes(F.next);const slipTd=miss&&r==RX.h[1]&&M[F.next].k=='td';g.append(btn(r[0],()=>react(miss?[kneeBlk?'Block (knee)':slipTd?'Slip (td)':'',r[1],0,0,kneeBlk?.5:r==RX.td[1]?1.25:1.15,'']:r,miss&&!kneeBlk&&!slipTd),rcost(r,F.me)+' stamina','',r[1]>3&&F.me.st<rcost(r,F.me)))})}
  add(g)}
 function decisionShow(me,op,jr,pts,title,am){
  const id=++DEC_ID,win=jr.win,howType=jr.howType,split=jr.split,judges=jr.cards;
